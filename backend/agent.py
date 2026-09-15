@@ -14,9 +14,19 @@ if dotenv_path:
 GROQ_KEY = os.getenv("GROQ_API_KEY")
 print("GROQ KEY LOADED:", "YES" if GROQ_KEY else "MISSING!")
 
-#model setup — explicitly pass the key so there's zero ambiguity
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_FALLBACK_MODEL = os.getenv("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b")
+
+# Primary model setup
 llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
+    model=GROQ_MODEL,
+    temperature=0,
+    groq_api_key=GROQ_KEY
+)
+
+# Resilient fallback model for TPM headroom
+fallback_llm = ChatGroq(
+    model=GROQ_FALLBACK_MODEL,
     temperature=0,
     groq_api_key=GROQ_KEY
 )
@@ -99,9 +109,9 @@ If research lacks data for a section, state that clearly rather than inventing f
 ])
 
 writer_chain = writer_prompt | llm | StrOutputParser()
+fallback_writer_chain = writer_prompt | fallback_llm | StrOutputParser()
 
-#critic_chain 
-
+# critic_chain 
 critic_prompt = ChatPromptTemplate.from_messages([
      ("system", "You are a sharp and constructive research critic. Be honest and specific."),
     ("human", """Review the research report below and evaluate it strictly.
@@ -126,12 +136,12 @@ One line verdict:
 ])
 
 critic_chain = critic_prompt | llm | StrOutputParser()
+fallback_critic_chain = critic_prompt | fallback_llm | StrOutputParser()
 
 search_agent = build_search_agent()
 reader_agent = build_reader_agent()
 
-#compare chain — judges two reports against each other
-
+# compare chain — judges two reports against each other
 compare_prompt = ChatPromptTemplate.from_messages([
     ("system", "You are a sharp, impartial research report judge. Compare two reports objectively."),
     ("human", """Compare the two research reports below on the same topic. Evaluate depth, accuracy, structure, and use of evidence.
@@ -163,3 +173,4 @@ Reason: ..."""),
 ])
 
 compare_chain = compare_prompt | llm | StrOutputParser()
+fallback_compare_chain = compare_prompt | fallback_llm | StrOutputParser()

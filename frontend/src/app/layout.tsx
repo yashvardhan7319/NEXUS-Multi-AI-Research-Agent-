@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MRLA — Multi-Agent Research & Literature Analyzer",
+  title: "NEXUS — Autonomous Multi-AI Research Agent",
   description:
-    "Multi-Agent Research & Literature Analyzer (MRLA) leverages sequential LangChain agents to search, read, write, and critique comprehensive literature reviews.",
+    "NEXUS orchestrates a sequence of specialized AI agents to autonomously search, read, write, and critique comprehensive literature reviews.",
 };
 
 export const viewport: Viewport = {

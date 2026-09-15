@@ -20,7 +20,7 @@ from pipeline import (
     save_as_docx_to_bytes
 )
 
-app = FastAPI(title="MRLA API", description="Multi-agent Research & Literature Analyzer Backend")
+app = FastAPI(title="NEXUS API", description="Autonomous Multi-AI Research Agent Backend")
 
 # CORS middleware configuration
 app.add_middleware(
@@ -30,6 +30,17 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/")
+async def root():
+    return {
+        "name": "NEXUS Multi-AI Research Agent API",
+        "status": "online",
+        "version": "1.0.0",
+        "docs": "/docs",
+        "health": "/health"
+    }
 
 
 class GenerateRequest(BaseModel):

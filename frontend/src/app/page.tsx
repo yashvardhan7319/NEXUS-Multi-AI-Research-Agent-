@@ -85,8 +85,8 @@ export default function HomePage() {
 
   // Typewriter logo animation
   useEffect(() => {
-    const fullText = "NEXUS(Multi Ai Research Agent)";
-    setLogoText(""); // Reset text on mount
+    const fullText = "NEXUS (Multi-AI Research Agent)";
+    setLogoText("");
     let index = 0;
     const timer = setInterval(() => {
       index++;
@@ -94,7 +94,7 @@ export default function HomePage() {
       if (index >= fullText.length) {
         clearInterval(timer);
       }
-    }, 150); // slightly faster
+    }, 45);
     return () => clearInterval(timer);
   }, []);
 
@@ -713,7 +713,7 @@ export default function HomePage() {
             {/* Agent Workflow textual indicator (Testimonial mockup removed) */}
             <div className="w-full max-w-2xl mx-auto text-center select-none py-2 border border-border-custom/30 bg-card/30 rounded-xl">
               <p className="text-[10px] font-black uppercase tracking-widest text-text-muted">
-                Pipeline: Search Agent (Tavily) <span className="text-accent">→</span> Reader Agent (HTML Scrape) <span className="text-accent">→</span> Writer Agent (Llama 3.3) <span className="text-accent">→</span> Critic Agent (Grade feedback)
+                Pipeline: Search Agent (Tavily) <span className="text-accent">→</span> Reader Agent (HTML Scrape) <span className="text-accent">→</span> Writer Agent (Groq LLM) <span className="text-accent">→</span> Critic Agent (Grade feedback)
               </p>
             </div>
 

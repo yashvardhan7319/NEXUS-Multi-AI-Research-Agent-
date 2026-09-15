@@ -74,6 +74,8 @@ export function useSSE() {
     const decoder = new TextDecoder();
     let buffer = "";
 
+    let currentEvent = "";
+
     try {
       while (true) {
         const { value, done } = await reader.read();
@@ -82,8 +84,6 @@ export function useSSE() {
         buffer += decoder.decode(value, { stream: true });
         const lines = buffer.split("\n");
         buffer = lines.pop() || ""; // save incomplete line for next iteration
-
-        let currentEvent = "";
 
         for (const line of lines) {
           const trimmed = line.trim();
